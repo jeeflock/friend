@@ -1,10 +1,5 @@
 # Friend 交友平台项目介绍
 
-> 系统版本：`1.0.0`
-> 项目编码：`jeeflock-module-friend`
-> 业务编码：`friend`
-> 本文依据 Friend 当前 H5/Admin、交友、搭子、CPDD、相亲、红娘、IM、会员和运营模块整理。`docs/imgs/` 中已有的业务截图仍作为产品资料，新增架构图和主题图为待生成占位。
-
 ## 一、产品定位
 
 Friend 是面向兴趣交友、同城搭子、CPDD、相亲推荐和红娘服务的社交平台。平台提供用户资料、实名认证、附近的人、匹配互动、打招呼、纸条、漂流瓶、搭子/CPDD、相册、消息和会员权益，同时为运营人员提供审核、举报、风控、红娘跟进和活动管理能力。
@@ -21,6 +16,9 @@ Friend 是面向兴趣交友、同城搭子、CPDD、相亲推荐和红娘服务
     -> 举报、风控、审核、红娘跟进和运营统计
 ```
 
+![Friend 交友业务链路图](imgs/friend-business-flow.png)
+
+
 ## 三、核心功能
 
 | 领域 | 当前能力 | 关键注意事项 |
@@ -33,6 +31,9 @@ Friend 是面向兴趣交友、同城搭子、CPDD、相亲推荐和红娘服务
 | 实时消息 | 会话、单聊、已读、WebSocket 和快捷话术 | 依赖 IM SDK/服务配置 |
 | 会员商业化 | VIP、金币/积分、充值、权益包、广告解锁和分销 | 订单和权益独立记账 |
 | 安全运营 | 黑名单、人工风控、投诉、审核、举报和通知 | 高风险动作需要审计 |
+
+![Friend 功能模块图](imgs/friend-modules.png)
+
 
 ## 四、模块分层图
 
@@ -54,6 +55,9 @@ Friend 是面向兴趣交友、同城搭子、CPDD、相亲推荐和红娘服务
 │ 数据层：MySQL │ Redis │ 文件存储 │ Enhance 配置 │ 审计/行为日志  │
 └──────────────────────────────────────────────────────────────┘
 ```
+
+![Friend 模块分层图](imgs/friend-architecture.png)
+
 
 工程边界：`friend-api` 放交友领域契约；`friend-server` 实现核心业务和后台/App API；`friend-admin` 是运营后台；`friend-h5` 是用户端；商城子模块只承载必要的通用商品/订单/营销能力；`friend-start` 负责启动、配置和打包。
 
@@ -108,61 +112,6 @@ H5/App 用户
 - 消息、举报、风控和内容审核要支持敏感词、频控、封禁、申诉和审计。
 - 会员、金币、广告奖励和提现使用独立流水，避免重复发放和并发消费。
 
-## 九、图片资产占位
+## 联系我们
 
-建议资源目录：`docs/assets/project-introduction/friend/`
-
-```text
-friend-cover.png
-friend-architecture.png
-friend-business-flow.png
-friend-modules.png
-friend-safety-scene.png
-```
-
-图片生成后可取消对应注释直接展示：
-
-<!-- ![Friend 项目主题图](assets/project-introduction/friend/friend-cover.png) -->
-<!-- ![Friend 模块分层图](assets/project-introduction/friend/friend-architecture.png) -->
-<!-- ![Friend 业务链路图](assets/project-introduction/friend/friend-business-flow.png) -->
-<!-- ![Friend 功能模块图](assets/project-introduction/friend/friend-modules.png) -->
-<!-- ![Friend 安全运营场景图](assets/project-introduction/friend/friend-safety-scene.png) -->
-
-## 十、GPT-Image 图片提示词
-
-### 10.1 商品主题图
-
-```text
-为“Friend 兴趣交友与同城互动平台”生成一张 16:9 横版软件商品主题图。画面表现用户资料卡、兴趣标签、推荐匹配、同城发现、搭子/CPDD、消息会话、会员权益和安全审核，温暖但专业，使用珊瑚橙、青绿色、深蓝和白色的平衡配色。不要真实人物肖像、不要可读文字、不要品牌 Logo、水印或隐私信息，中文标签后期叠加。
-```
-
-### 10.2 模块分层图
-
-```text
-生成一张 16:9 社交平台模块分层图，表现 H5/App/Admin 入口、用户认证/推荐/附近/互动/CPDD/红娘/消息 API、匹配与权益解锁服务、IM/定位/实名/支付/通知适配层、MySQL/Redis/文件存储。清晰分层、连接线克制、预留中文标签区域，不生成乱码。
-```
-
-### 10.3 业务链路图
-
-```text
-生成一张 16:9 兴趣交友业务链路图，表现资料完善、实名认证和定位授权、推荐/附近发现、打招呼或报名、双方同意、消息会话、会员/权益解锁、举报风控和运营审核。使用用户卡片、定位、对话气泡和盾牌图形，不要可读文字、真实肖像或水印。
-```
-
-### 10.4 功能模块图
-
-```text
-生成一张 4:3 Friend 平台功能模块图，中心为社交平台，周围连接用户身份、匹配推荐、附近的人、搭子、CPDD、相亲红娘、IM 消息、会员金币、内容审核和安全风控。年轻但克制、结构清楚，不要可读文字、Logo 或水印。
-```
-
-### 10.5 安全运营场景图
-
-```text
-生成一张 16:9 社交平台安全运营后台场景图，包含用户认证审核、举报处理、黑名单、内容风控、会话状态、会员权益和红娘跟进面板，企业级后台风格，不展示真实账号、身份证、手机号、可读文字、Logo 或水印。
-```
-
-## 十一、版本与交付说明
-
-- 当前项目版本：`1.0.0`。
-- 正式交付包含 Friend Admin、H5/App 接口、启动器和消息/第三方配置说明。
-- 发布前验证登录、隐私授权、推荐过滤、互动幂等、IM 连接、联系方式解锁、举报封禁和会员权益。
-- `docs/imgs/` 的现有业务截图与本文新增图片占位分开管理。
+![qrcode_jeeflock.jpg](imgs/qrcode_jeeflock.jpg)
